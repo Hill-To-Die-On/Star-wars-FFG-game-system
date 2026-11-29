@@ -59,3 +59,60 @@ test("only a GM creates the credit journal and an existing journal is preserved"
   assert.equal(result.data.name, "Star Wars FFG · Artwork credits");
   assert.deepEqual(result.options, { keepId: true });
 });
+
+test("only the active GM creates the credit journal and concurrent duplicate creation returns the existing entry", async () => {
+  const gmA = { id: "gm-a", isGM: true };
+  const gmB = { id: "gm-b", isGM: true };
+  let created = 0;
+
+  assert.equal(
+    await ensureArtworkCreditsJournal({
+      currentGame: {
+        user: gmB,
+        users: { activeGM: gmA },
+        journal: new Map(),
+      },
+      journalClass: {
+        async create() {
+          created++;
+          return {};
+        },
+      },
+    }),
+    null,
+  );
+  assert.equal(created, 0);
+
+  const racedJournal = { id: ARTWORK_CREDITS_ID, name: "Star Wars FFG · Artwork credits" };
+  const journalMap = new Map();
+  const concurrentResult = await ensureArtworkCreditsJournal({
+    currentGame: {
+      user: gmA,
+      users: { activeGM: gmA },
+      journal: journalMap,
+    },
+    journalClass: {
+      async create() {
+        journalMap.set(ARTWORK_CREDITS_ID, racedJournal);
+        throw new Error(`Document "${ARTWORK_CREDITS_ID}" already exists.`);
+      },
+    },
+  });
+  assert.equal(concurrentResult, racedJournal);
+
+  await assert.rejects(
+    ensureArtworkCreditsJournal({
+      currentGame: {
+        user: gmA,
+        users: { activeGM: gmA },
+        journal: new Map(),
+      },
+      journalClass: {
+        async create() {
+          throw new Error("Permission denied");
+        },
+      },
+    }),
+    /Permission denied/,
+  );
+});

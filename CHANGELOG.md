@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.5.4 — 2026-11-29
+
+### Beta release channel
+
+- Publish 0.5.4 as an English-only GitHub Beta prerelease with a version-specific manifest. The latest stable manifest stays on 0.3.0.
+
+### Compatibility
+
+- Verify Foundry VTT 14.371. Review its breaking changes and security fixes against the system and run the full native onboarding, alpha-play, feature and recovery suites on 14.371 with zero errors and zero compatibility warnings.
+- Guard `ensureArtworkCreditsJournal` against concurrent multi-GM duplicate-ID creation under 14.371's stricter `keepId: true` validation by preferring `game.users.activeGM` and returning the existing journal if created concurrently.
+
 ## 0.5.3 — 2026-11-15
 
 ### Beta release channel
