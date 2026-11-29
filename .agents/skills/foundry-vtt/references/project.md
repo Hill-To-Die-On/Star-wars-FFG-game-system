@@ -16,7 +16,8 @@ A Foundry **game system** (id `star-wars-ffg`, manifest `system.json`), v14 only
   `AGENTS.md` says. Never describe an unreleased build as available.
 - Advance the version with `npm run version:set -- <version>` and update `CHANGELOG.md`.
 - Branch promotion order: always merge changes into `dev` first, then promote `dev` → `staging` →
-  `main` using merge commits (not squashes) before tagging and publishing a release.
+  `main` (squash-merging into `staging` and `main` per their linear-history branch protection)
+  before tagging and publishing a release.
 - Fast checks: `npm test`, `npm run check`, `npm run typecheck`, `npm run build`, `npm run audit:release`.
 
 ## A Foundry of your own
