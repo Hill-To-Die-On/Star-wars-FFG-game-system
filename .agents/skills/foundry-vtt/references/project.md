@@ -1,6 +1,6 @@
 # This repository: Star Wars FFG game system
 
-Last build verified live: **14.370** (`system.json` `compatibility.verified`, recorded 2026-11-04 in
+Last build verified live: **14.371** (`system.json` `compatibility.verified`, recorded 2026-11-29 in
 `docs/development/validation.md`).
 
 A Foundry **game system** (id `star-wars-ffg`, manifest `system.json`), v14 only: `compatibility`
