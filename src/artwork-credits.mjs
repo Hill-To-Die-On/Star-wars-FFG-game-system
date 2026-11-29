@@ -29,19 +29,33 @@ export function artworkCreditsData(observer = 2) {
   };
 }
 
+function findArtworkCreditsJournal(currentGame) {
+  return (
+    currentGame?.journal?.get?.(ARTWORK_CREDITS_ID) ??
+    currentGame?.journal?.find?.(
+      (entry) => entry.getFlag?.(SYSTEM_ID, "artworkCredits") === 1,
+    ) ??
+    null
+  );
+}
+
 export async function ensureArtworkCreditsJournal({
   currentGame = globalThis.game,
   journalClass = globalThis.JournalEntry,
   ownership = globalThis.CONST?.DOCUMENT_OWNERSHIP_LEVELS?.OBSERVER ?? 2,
 } = {}) {
   if (!currentGame?.user?.isGM) return null;
-  const existing =
-    currentGame.journal?.get?.(ARTWORK_CREDITS_ID) ??
-    currentGame.journal?.find?.(
-      (entry) => entry.getFlag?.(SYSTEM_ID, "artworkCredits") === 1,
-    );
+  const existing = findArtworkCreditsJournal(currentGame);
   if (existing) return existing;
+  if (currentGame.users?.activeGM && currentGame.users.activeGM !== currentGame.user)
+    return null;
   if (!journalClass?.create)
     throw new Error("Foundry's JournalEntry API is unavailable.");
-  return journalClass.create(artworkCreditsData(ownership), { keepId: true });
+  try {
+    return await journalClass.create(artworkCreditsData(ownership), { keepId: true });
+  } catch (error) {
+    const createdConcurrently = findArtworkCreditsJournal(currentGame);
+    if (createdConcurrently) return createdConcurrently;
+    throw error;
+  }
 }
