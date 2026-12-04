@@ -1,4 +1,5 @@
 import { readFile } from "node:fs/promises";
+import { UPDATE_MANIFEST_URL } from "./release-channel.mjs";
 
 export const VERSION_FILES = { pkg: "package.json", lock: "package-lock.json", manifest: "system.json", changelog: "CHANGELOG.md" };
 const numberedHeading = /^## (\d+\.\d+\.\d+) — (Unreleased|\d{4}-\d{2}-\d{2})\s*$/m;
@@ -25,6 +26,8 @@ export function validateVersionMetadata({ pkg, lock, manifest, changelog }) {
     throw new Error("Package, lockfile and Foundry manifest versions must match. Run npm run version:set -- <version>.");
   if (manifest.download !== `${manifest.url}/releases/download/v${version}/star-wars-ffg.zip`)
     throw new Error("Manifest download URL must match the package version.");
+  if (manifest.manifest !== UPDATE_MANIFEST_URL)
+    throw new Error("Manifest must use the shared release update URL.");
   const firstHeading = changelog.match(/^## .*$/m)?.[0];
   if (firstHeading?.match(numberedHeading)?.[1] !== version)
     throw new Error("The first changelog section must identify the package version and its Unreleased or release date status.");
@@ -39,8 +42,7 @@ export function updateVersionMetadata(data, version) {
   const updated = structuredClone(data);
   updated.pkg.version = updated.lock.version = updated.lock.packages[""].version = updated.manifest.version = version;
   updated.manifest.download = `${updated.manifest.url}/releases/download/v${version}/star-wars-ffg.zip`;
-  if (data.manifest.manifest === `${data.manifest.url}/releases/download/v${data.pkg.version}/system.json`)
-    updated.manifest.manifest = `${updated.manifest.url}/releases/download/v${version}/system.json`;
+  updated.manifest.manifest = UPDATE_MANIFEST_URL;
   const first = updated.changelog.match(/^## .*$/m);
   if (!first) throw new Error("Changelog needs an existing release or Unreleased section before setting a version.");
   const parsed = first[0].match(numberedHeading);

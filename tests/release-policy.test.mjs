@@ -2,10 +2,12 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { auditReleaseFiles, validateReleasePath } from "../scripts/release-policy.mjs";
 
+import { UPDATE_MANIFEST_URL } from "../scripts/release-channel.mjs";
+
 const manifest = {
   id: "star-wars-ffg", version: "0.3.0", compatibility: { minimum: "14", verified: "14.368", maximum: "14" },
   url: "https://github.com/Hill-To-Die-On/Star-wars-FFG-game-system",
-  manifest: "https://github.com/Hill-To-Die-On/Star-wars-FFG-game-system/releases/latest/download/system.json",
+  manifest: UPDATE_MANIFEST_URL,
   download: "https://github.com/Hill-To-Die-On/Star-wars-FFG-game-system/releases/download/v0.3.0/star-wars-ffg.zip",
   esmodules: ["src/main.mjs"], styles: ["styles/system.css"], languages: [{path:"lang/en.json"}]
 };
@@ -69,12 +71,11 @@ test("inventory is an exact nonempty list rather than a self-attested partial pa
   assert.throws(()=>auditReleaseFiles({}, {version:"0.3.0",inventory:[],manifestBytes:encode("{}")}), /empty/i);
 });
 
-test("version-specific Beta manifests stay in their repository and version", () => {
-  const files=fixture();
-  files['system.json']=encode(JSON.stringify({...manifest,manifest:manifest.url+'/releases/download/v0.3.0/system.json'}));
-  assert.doesNotThrow(()=>audit(files));
-  for(const url of [manifest.url+'/releases/download/v0.2.1/system.json','https://evil.example/system.json']) {
-    files['system.json']=encode(JSON.stringify({...manifest,manifest:url}));
-    assert.throws(()=>audit(files),/Release URL/);
+test("release archives must use the shared update channel, not a release asset or old latest alias", () => {
+  for (const url of [manifest.url + "/releases/download/v0.3.0/system.json",
+    manifest.url + "/releases/latest/download/system.json", "https://unrelated.example/system.json"]) {
+    const files = fixture();
+    files["system.json"] = encode(JSON.stringify({ ...manifest, manifest: url }));
+    assert.throws(() => audit(files), /Release URL/);
   }
 });
