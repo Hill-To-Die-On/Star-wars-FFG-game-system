@@ -7,12 +7,14 @@ import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { validateVersionMetadata, updateVersionMetadata } from "../scripts/version-metadata.mjs";
 
+import { UPDATE_MANIFEST_URL } from "../scripts/release-channel.mjs";
+
 const url = "https://github.com/Hill-To-Die-On/Star-wars-FFG-game-system";
 function fixture() {
   return {
     pkg: { name: "star-wars-ffg-system", version: "0.3.0", scripts: { test: "node --test" } },
     lock: { version: "0.3.0", packages: { "": { version: "0.3.0" }, "node_modules/example": { version: "9.1.0" } } },
-    manifest: { version: "0.3.0", url, download: `${url}/releases/download/v0.3.0/star-wars-ffg.zip` },
+    manifest: { version: "0.3.0", url, manifest: UPDATE_MANIFEST_URL, download: `${url}/releases/download/v0.3.0/star-wars-ffg.zip` },
     changelog: "# Changelog\n\n## 0.3.0 — Unreleased\n\n- New work.\n\n## 0.2.1 — 2026-09-24\n\n- Prior release.\n",
   };
 }
@@ -23,12 +25,13 @@ test("version validation rejects drift in every published identity field", () =>
     data => data.manifest.version = "0.2.1",
     data => data.lock.version = "0.2.1",
     data => data.lock.packages[""].version = "0.2.1",
+    data => data.manifest.manifest = `${url}/releases/latest/download/system.json`,
     data => data.manifest.download = `${url}/releases/download/v0.2.1/star-wars-ffg.zip`,
     data => data.changelog = data.changelog.replace("0.3.0", "0.2.1"),
     data => data.changelog = data.changelog.replace("0.3.0 — Unreleased", "Unreleased"),
   ]) {
     const data = fixture(); corrupt(data);
-    assert.throws(() => validateVersionMetadata(data), /version|download|changelog/i);
+    assert.throws(() => validateVersionMetadata(data), /version|download|changelog|update URL/i);
   }
 });
 
@@ -88,9 +91,12 @@ test("invalid, unsupported prerelease and backwards versions fail without changi
   });
 });
 
-test("version changes retain a version-specific Beta manifest channel",()=>{
-  const data=fixture();data.manifest.manifest=url+'/releases/download/v0.3.0/system.json';
-  assert.equal(updateVersionMetadata(data,'0.4.2').manifest.manifest,url+'/releases/download/v0.4.2/system.json');
-  data.manifest.manifest=url+'/releases/latest/download/system.json';
-  assert.equal(updateVersionMetadata(data,'0.4.2').manifest.manifest,data.manifest.manifest);
+test("version changes keep the update URL fixed from Beta through 1.0", () => {
+  const data = fixture();
+  data.manifest.manifest = url + "/releases/download/v0.3.0/system.json";
+  const beta = updateVersionMetadata(data, "0.5.5");
+  const first = updateVersionMetadata(beta, "1.0.0");
+  assert.equal(beta.manifest.manifest, UPDATE_MANIFEST_URL);
+  assert.equal(first.manifest.manifest, UPDATE_MANIFEST_URL);
+  assert.equal(first.manifest.download, url + "/releases/download/v1.0.0/star-wars-ffg.zip");
 });
