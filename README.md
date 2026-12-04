@@ -30,23 +30,21 @@ It is free, original and independent. Your rulebooks stay essential: Star Wars F
 
 ## Install
 
-Until the shared update channel has its first release, use the [0.5.4 Beta release](https://github.com/Hill-To-Die-On/Star-wars-FFG-game-system/releases/tag/v0.5.4). Back up your worlds and paste that release's `system.json` URL into Foundry's **Install System → Manifest URL**. Requires **Foundry VTT 14** (0.5.4 verified on **14.371**). **Dice So Nice 6.3.1 or later** is recommended for animated physical dice; rolls and chat results work without it.
+Use one GitHub manifest for installation and updates. Follow the [release notes](https://github.com/Hill-To-Die-On/Star-wars-FFG-game-system/releases) for rollout status and back up existing worlds before upgrading. Requires **Foundry VTT 14**. **Dice So Nice 6.3.1 or later** is recommended for animated physical dice; rolls and chat results work without it.
 
 > **Why isn't it in Foundry's package browser?** Foundry has not permitted this system to be listed in its official package directory because of the extent of the data sources it can import from external documents, such as homebrew PDF rules and adventures.
 
-### One update channel (next release)
-
-Once announced live, use this same manifest for installation and for updates through 1.0:
+In Foundry Setup, paste the shared manifest into **Install System → Manifest URL**:
 
 ```text
 https://raw.githubusercontent.com/Hill-To-Die-On/Star-wars-FFG-game-system/release-manifest/system.json
 ```
 
-Already installed from a versioned Beta URL? See the [migration steps](docs/wiki/Installation-and-first-launch.md#moving-to-the-shared-release-manifest). A new website link alone won't change the URL in an installed system.
+Already installed? See the [upgrade steps](docs/wiki/Installation-and-first-launch.md#moving-to-the-shared-release-manifest) for the migration to this URL.
 
 ## Features
 
-Features marked **Beta** are in the 0.5.4 Beta release. Older downloads remain available as archives, not a separate update track.
+Features marked **Beta** are in the 0.5.x builds. Older versioned ZIPs remain available in the release archive.
 
 ### Narrative dice that feel right
 
