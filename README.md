@@ -10,8 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Hill-To-Die-On/Star-wars-FFG-game-system/releases/latest"><img alt="Latest stable release" src="https://img.shields.io/github/v/release/Hill-To-Die-On/Star-wars-FFG-game-system?label=stable"></a>
-  <a href="https://github.com/Hill-To-Die-On/Star-wars-FFG-game-system/releases"><img alt="Latest Beta release" src="https://img.shields.io/github/v/release/Hill-To-Die-On/Star-wars-FFG-game-system?include_prereleases&amp;label=beta"></a>
+  <a href="https://github.com/Hill-To-Die-On/Star-wars-FFG-game-system/releases"><img alt="Latest release" src="https://img.shields.io/github/v/release/Hill-To-Die-On/Star-wars-FFG-game-system?include_prereleases&amp;label=release"></a>
   <img alt="Foundry VTT 14" src="https://img.shields.io/badge/Foundry%20VTT-14-ff6400">
   <a href="LICENSE"><img alt="MIT licence for original code" src="https://img.shields.io/badge/licence-MIT-blue"></a>
 </p>
@@ -31,27 +30,21 @@ It is free, original and independent. Your rulebooks stay essential: Star Wars F
 
 ## Install
 
-Paste the **latest release manifest** into Foundry's **Install System → Manifest URL**:
+Use one GitHub manifest for installation and updates. Follow the [release notes](https://github.com/Hill-To-Die-On/Star-wars-FFG-game-system/releases) for rollout status and back up existing worlds before upgrading. Requires **Foundry VTT 14**. **Dice So Nice 6.3.1 or later** is recommended for animated physical dice; rolls and chat results work without it.
+
+> **Why isn't it in Foundry's package browser?** Foundry has not permitted this system to be listed in its official package directory because of the extent of the data sources it can import from external documents, such as homebrew PDF rules and adventures.
+
+In Foundry Setup, paste the shared manifest into **Install System → Manifest URL**:
 
 ```text
-https://github.com/Hill-To-Die-On/Star-wars-FFG-game-system/releases/latest/download/system.json
+https://raw.githubusercontent.com/Hill-To-Die-On/Star-wars-FFG-game-system/release-manifest/system.json
 ```
 
-This is the best way to install and stay current. Foundry checks the same address for updates, so each new stable release appears in Foundry's normal **Update** flow. Then create a world using **Star Wars FFG**.
-
-> **Why isn't it in Foundry's package browser?** Foundry has not permitted this system to be listed in its official package directory because of the extent of the data sources it can import from external documents, such as homebrew PDF rules and adventures. The manifest link above is the supported way to install it and receive updates.
-
-**Want the newest features?** The **0.5.4 Beta release** is an English-only GitHub prerelease with everything marked **Beta** below. Install it from its version-specific manifest, back up your worlds first and try it in a disposable world:
-
-```text
-https://github.com/Hill-To-Die-On/Star-wars-FFG-game-system/releases/download/v0.5.4/system.json
-```
-
-The latest stable release is **0.3.0**. Requires **Foundry VTT 14** (Beta verified on **14.371**). **Dice So Nice 6.3.1 or later** is recommended for animated physical dice; rolls and chat results work without it.
+Already installed? See the [upgrade steps](docs/wiki/Installation-and-first-launch.md#moving-to-the-shared-release-manifest) for the migration to this URL.
 
 ## Features
 
-Features marked **Beta** are in the 0.5.4 Beta release and not yet in the 0.3.0 stable release.
+Features marked **Beta** are in the 0.5.x builds. Older versioned ZIPs remain available in the release archive.
 
 ### Narrative dice that feel right
 

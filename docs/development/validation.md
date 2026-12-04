@@ -8,6 +8,7 @@ Newest entries come first; same-day entries are in reverse order of recording wh
 
 | Date | Area | Environment | Result | Section |
 | --- | --- | --- | --- | --- |
+| 2026-12-04 | Foundry setup upgrades | Licensed Foundry 14.371 on port 30210, disposable data, public GitHub assets and local manifest fixtures | Reproduced the pinned 0.5.0 check; installed public 0.5.4 directly. All nine published versions upgraded to 0.5.5 over simulated feeds. A migrated 0.5.0 install then upgraded to a simulated 0.5.6. | [Details](#2026-12-04--foundry-setup-upgrades) |
 | 2026-11-29 | Foundry 14.371 compatibility | Licensed standalone Foundry 14.371, zero modules, port 30210; source and release-note review; unit tests, seven browser fixtures, release audit | Passed on the 0.5.4 candidate: 14 onboarding and alpha-play checks, all 63 feature checks and fresh-install recovery; 853 unit tests; 392-file audit; no page errors or compatibility warnings. One multi-GM guard added (`ensureArtworkCreditsJournal`) | [Details](#2026-11-29--foundry-14371-compatibility) |
 | 2026-11-04 | Foundry 14.370 compatibility | Licensed standalone Foundry 14.370, zero modules, port 30210; source and release-note review; unit tests, seven browser fixtures, release audit | Passed on the 0.5.1 candidate: 14 onboarding checks, alpha-play workflow, all 63 feature checks and fresh-install recovery; 827 unit tests; 389-file audit; no page errors or compatibility warnings. One system bug fixed (claimed-slot turn) | [Details](#2026-11-04--foundry-14370-compatibility) |
 | 2026-10-28 | 0.5.0 Beta release candidate | Licensed standalone Foundry 14.369, zero modules; unit tests, seven browser fixtures, release audit | Passed: 14 onboarding checks, alpha-play workflow and all 60 feature checks on the 0.5.0 archive; 818 unit tests; 389-file audit; no page errors or compatibility warnings. Public manifest and archive match after publication | [Details](#2026-10-28--050-beta-release-candidate) |
@@ -43,6 +44,12 @@ Newest entries come first; same-day entries are in reverse order of recording wh
 | 2026-09-24 | 0.2.1 upgrade and hosted CI status | Existing isolated Foundry world; GitHub Actions | Upgrade passed; hosted CI did not start (billing lock) | [Details](#2026-09-24--021-upgrade-and-hosted-ci-status) |
 | 2026-09-24 | Group sheet, SW Adversaries source and DoR adventure bundles | Source and repository review; earlier isolated DoR world | Recorded | [Details](#2026-09-24--group-sheet-sw-adversaries-source-and-dor-adventure-bundles) |
 | Cumulative | Live acceptance register | Several Foundry 14.368 worlds and module versions | See the register | [Details](#undated-and-cumulative-records) |
+
+## 2026-12-04 — Foundry setup upgrades
+
+The installed 0.5.0 archive's Update check queried its version-specific GitHub manifest and received 0.5.0. Installing the public 0.5.4 manifest directly in Setup upgraded the same system and preserved the disposable world's manifest.
+
+The rollout rehearsal ran licensed Foundry 14.371 on port 30210 with data under the ignored `.local/manifest-upgrade-2026-12-04/` directory. It used the released ZIPs for 0.1.0, 0.2.0, 0.2.1, 0.3.0, 0.4.2, 0.5.0, 0.5.1, 0.5.3 and 0.5.4. Local HTTP feeds modeled GitHub's `latest` endpoint for the first four versions and the pinned asset URLs for the other five. Foundry Setup's Update control installed the 0.5.5 candidate in every case, persisted the shared URL, and preserved each synthetic world's manifest. The 0.5.0 path then installed a simulated 0.5.6 build using the shared URL. The fixture rewrote URLs to its local server and used a simulated version for 0.5.6. The rehearsal did not change public GitHub assets or open campaign worlds.
 
 ## 2026-11-29 — Foundry 14.371 compatibility
 
