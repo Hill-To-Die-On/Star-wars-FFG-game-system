@@ -1,0 +1,82 @@
+{
+  "id": "star-wars-ffg",
+  "title": "Star Wars FFG",
+  "description": "Unofficial, free Star Wars FFG system for Edge of the Empire, Age of Rebellion, and Force and Destiny. Original sheets, narrative dice and a searchable book-reference database; rulebooks required.",
+  "version": "0.5.5",
+  "compatibility": {
+    "minimum": "14",
+    "verified": "14.371",
+    "maximum": "14"
+  },
+  "authors": [
+    {
+      "name": "Hill To Die On",
+      "url": "https://github.com/Hill-To-Die-On"
+    }
+  ],
+  "esmodules": [
+    "src/main.mjs"
+  ],
+  "socket": true,
+  "styles": [
+    "styles/star-wars.css",
+    "styles/star-wars-interface.css",
+    "styles/tabletop.css",
+    "styles/support.css",
+    "styles/onboarding.css",
+    "styles/window-presentation.css",
+    "styles/sheets-responsive.css"
+  ],
+  "languages": [
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "lang/en.json"
+    }
+  ],
+  "documentTypes": {
+    "Actor": {
+      "character": {},
+      "minion": {},
+      "rival": {},
+      "nemesis": {},
+      "vehicle": {},
+      "group": {}
+    },
+    "Item": {
+      "weapon": {},
+      "armor": {},
+      "gear": {},
+      "talent": {},
+      "forcePower": {},
+      "species": {},
+      "career": {},
+      "specialization": {},
+      "signatureAbility": {},
+      "attachment": {},
+      "reference": {}
+    }
+  },
+  "relationships": {
+    "recommends": [
+      {
+        "id": "dice-so-nice",
+        "type": "module",
+        "compatibility": {
+          "minimum": "6.3.1"
+        }
+      }
+    ]
+  },
+  "grid": {
+    "distance": 1,
+    "units": "m"
+  },
+  "primaryTokenAttribute": "wounds",
+  "secondaryTokenAttribute": "strain",
+  "url": "https://github.com/Hill-To-Die-On/Star-wars-FFG-game-system",
+  "manifest": "https://raw.githubusercontent.com/Hill-To-Die-On/Star-wars-FFG-game-system/release-manifest/system.json",
+  "download": "https://github.com/Hill-To-Die-On/Star-wars-FFG-game-system/releases/download/v0.5.5/star-wars-ffg.zip",
+  "license": "LICENSE",
+  "readme": "README.md"
+}
