@@ -15,7 +15,8 @@ test("wiki navigation resolves to committed pages and distinguishes the candidat
   assert.ok(links>=15,"Navigation coverage must not be empty");
   const home=await readFile(new URL("../docs/wiki/Home.md",import.meta.url),"utf8");
   const {version}=JSON.parse(await readFile(new URL('../system.json',import.meta.url),'utf8'));
-  assert.match(home,/stable release is \*\*0\.3\.0/);
+  assert.match(home,/\[shared update channel\]\(Installation-and-first-launch\)/);
+  assert.doesNotMatch(home,/latest stable release/i);
   const changelog=await readFile(new URL("../CHANGELOG.md",import.meta.url),"utf8");
   const versions=Array.from(changelog.matchAll(/^## ([\d.]+) — (Unreleased|\d{4}-\d{2}-\d{2})$/gm));
   const manifestEntry=versions.find(([,number])=>number===version);
