@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.5 — 2026-12-04
+
+- Move Star Wars FFG onto one GitHub manifest for new installs and future Foundry updates. Existing installs come across through Foundry Setup once the earlier manifest URLs serve this release.
+
 ## 0.5.4 — 2026-11-29
 
 ### Beta release channel
