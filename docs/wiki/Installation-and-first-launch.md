@@ -1,22 +1,22 @@
 # Installation and first launch
 
-Use Foundry VTT **14**. 0.5.4 Beta was verified on **14.371**. Do not assume compatibility with another major version.
+Use Foundry VTT **14**. Check the release notes for the verified Foundry build.
 
 Star Wars FFG is not in Foundry's package browser. Foundry has not permitted this system to be listed in its official package directory because of the extent of the data sources it can import from external documents, such as homebrew PDF rules and adventures. Install it from a manifest URL instead.
 
 1. Back up an existing world before changing the system version.
-2. In Foundry Setup, choose **Install System** and paste the manifest URL from the [current 0.5.4 Beta release](https://github.com/Hill-To-Die-On/Star-wars-FFG-game-system/releases/tag/v0.5.4) until the shared channel goes live.
+2. In Foundry Setup, choose **Install System** and paste the shared manifest URL below.
 3. Create or open your Star Wars FFG world and check sheets and chat before adding optional modules.
 
 ## Moving to the shared release manifest
 
-The next release will introduce one URL for new installs and later updates, including 1.0:
+The shared release manifest serves new installs and subsequent updates, including 1.0.
 
 ```text
 https://raw.githubusercontent.com/Hill-To-Die-On/Star-wars-FFG-game-system/release-manifest/system.json
 ```
 
-Use it only once the release notes confirm it is live. If your existing Beta only checks a versioned URL, use **Update** when the release notes confirm your old URL has been bridged. Otherwise install the newer release from the shared manifest in Foundry Setup. The system keeps the same ID; do not delete your worlds. Check that the new version is installed and that **Check Update** uses the new channel before relying on it.
+Once the release notes confirm your old version has been migrated, use **Update** on the Star Wars FFG tile in Foundry Setup. Foundry may first install 0.5.5 to switch to the shared manifest. Use **Update** again to check for newer builds. If the old version stays installed, paste the shared manifest into **Install System** after it goes live. Your worlds use the same `star-wars-ffg` system ID.
 
 ## First-launch setup
 

@@ -2,7 +2,7 @@
 
 A free, independent game system for **Edge of the Empire**, **Age of Rebellion** and **Force and Destiny**, separately or together. Keep the books available: references and structured mechanics do not replace their explanations.
 
-**Version status:** the current **0.5.4 Beta release** is English only, verified on Foundry **14.371**, and contains the gameplay, onboarding and settings work described here. Other translations remain in source for later review. Beta installation uses a version-specific manifest until the [shared update channel](Installation-and-first-launch) goes live. The sheet updates from 0.5.3 are documented under Characters and advancement. Check [Releases](https://github.com/Hill-To-Die-On/Star-wars-FFG-game-system/releases) before installing.
+The **0.5.5 Beta release** introduces the [shared update channel](Installation-and-first-launch). The system is English only and requires Foundry **14**. See [Releases](https://github.com/Hill-To-Die-On/Star-wars-FFG-game-system/releases) for rollout status.
 
 **Not in Foundry's package browser:** Foundry has not permitted this system to be listed in its official package directory because of the extent of the data sources it can import from external documents, such as homebrew PDF rules and adventures. Install it with the latest release manifest instead; see [Install and launch](Installation-and-first-launch).
 
