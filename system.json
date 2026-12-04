@@ -75,7 +75,7 @@
   "primaryTokenAttribute": "wounds",
   "secondaryTokenAttribute": "strain",
   "url": "https://github.com/Hill-To-Die-On/Star-wars-FFG-game-system",
-  "manifest": "https://github.com/Hill-To-Die-On/Star-wars-FFG-game-system/releases/download/v0.5.4/system.json",
+  "manifest": "https://raw.githubusercontent.com/Hill-To-Die-On/Star-wars-FFG-game-system/release-manifest/system.json",
   "download": "https://github.com/Hill-To-Die-On/Star-wars-FFG-game-system/releases/download/v0.5.4/star-wars-ffg.zip",
   "license": "LICENSE",
   "readme": "README.md"
