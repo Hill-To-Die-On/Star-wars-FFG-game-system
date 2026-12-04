@@ -1,0 +1,56 @@
+name: Publish Foundry update manifest
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Published release tag (e.g. v0.5.5)'
+        type: string
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: foundry-update-manifest
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.event_name == 'release' || github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: main
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: 24
+      - name: Advance the manifest once the release assets are published
+        env:
+          RELEASE_TAG: ${{ github.event.release.tag_name || inputs.tag }}
+        run: |
+          set -euo pipefail
+          existing=-
+          channel=release-manifest
+          if git ls-remote --exit-code --heads origin "$channel" >/dev/null; then
+            git fetch --no-tags origin "refs/heads/$channel:refs/remotes/origin/$channel"
+            existing="$RUNNER_TEMP/foundry-current-system.json"
+            git show "origin/$channel:system.json" > "$existing"
+          else
+            result=$?
+            [ "$result" -eq 2 ] || exit "$result"
+          fi
+          next="$RUNNER_TEMP/foundry-next-system.json"
+          node scripts/release-channel.mjs "$RELEASE_TAG" "$existing" "$next"
+          [ -f "$next" ] || exit 0
+          if [ "$existing" = - ]; then
+            git switch --orphan "$channel"
+          else
+            git switch --create "$channel" "origin/$channel"
+          fi
+          cp "$next" system.json
+          git add -- system.json
+          git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m "Publish Foundry manifest for $RELEASE_TAG"
+          git push origin "HEAD:refs/heads/$channel"

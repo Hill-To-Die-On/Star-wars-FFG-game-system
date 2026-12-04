@@ -1,28 +1,26 @@
 # Installation and first launch
 
-Use Foundry VTT **14**. The 0.3.0 stable release was verified on **14.368**; the 0.5.4 Beta targets **14.371**. Do not assume compatibility with another major version.
+Use Foundry VTT **14**. 0.5.4 Beta was verified on **14.371**. Do not assume compatibility with another major version.
 
 Star Wars FFG is not in Foundry's package browser. Foundry has not permitted this system to be listed in its official package directory because of the extent of the data sources it can import from external documents, such as homebrew PDF rules and adventures. Install it from a manifest URL instead.
 
-1. In Foundry Setup, choose Install System and paste the latest release manifest below.
-2. Create a new world using Star Wars FFG.
-3. Log in as GM and check sheets and chat before adding optional modules.
+1. Back up an existing world before changing the system version.
+2. In Foundry Setup, choose **Install System** and paste the manifest URL from the [current 0.5.4 Beta release](https://github.com/Hill-To-Die-On/Star-wars-FFG-game-system/releases/tag/v0.5.4) until the shared channel goes live.
+3. Create or open your Star Wars FFG world and check sheets and chat before adding optional modules.
+
+## Moving to the shared release manifest
+
+The next release will introduce one URL for new installs and later updates, including 1.0:
 
 ```text
-https://github.com/Hill-To-Die-On/Star-wars-FFG-game-system/releases/latest/download/system.json
+https://raw.githubusercontent.com/Hill-To-Die-On/Star-wars-FFG-game-system/release-manifest/system.json
 ```
 
-This is the best way to install and stay current: Foundry checks the same address for updates, so each new stable release appears in Foundry's normal update flow. It currently installs **0.3.0**. Back up an existing world before upgrading.
+Use it only once the release notes confirm it is live. If your existing Beta only checks a versioned URL, use **Update** when the release notes confirm your old URL has been bridged. Otherwise install the newer release from the shared manifest in Foundry Setup. The system keeps the same ID; do not delete your worlds. Check that the new version is installed and that **Check Update** uses the new channel before relying on it.
 
-To evaluate the 0.5.4 Beta, use its version-specific manifest:
+## First-launch setup
 
-```text
-https://github.com/Hill-To-Die-On/Star-wars-FFG-game-system/releases/download/v0.5.4/system.json
-```
-
-## First-launch setup — 0.5.0 Beta release
-
-The Beta packages English only. Back up worlds before evaluation. The stable and Beta manifests are separate, so choosing Beta does not change the stable download.
+The Beta packages English only. Back up worlds before evaluation.
 
 After Foundry's own new-world tour finishes or is exited, Welcome aboard offers a short copyright reminder. The GM can choose the campaign's bookshelf, save it, and start or skip the Star Wars interface tour. Players see the reminder and tour invitation; they cannot edit campaign books.
 
