@@ -307,7 +307,7 @@
 {{#if source}}<small>{{source}}</small>{{/if}}
 {{#if needsReview}}<small class="sf-item-warning">Source statistics needed</small>{{else}}{{#if noGlance}}<small class="sf-item-warning">No summary recorded; open to review.</small>{{/if}}{{/if}}
 </div>
-<div class="sf-item-actions">{{#if weapon}}<button type="button" data-action="skill" data-item="{{id}}">Roll</button>{{/if}}<button type="button" data-action="removeItem" data-item="{{id}}" aria-label="Remove {{name}}">×</button></div>
+<div class="sf-item-actions">{{#if equippable}}<button type="button" data-action="toggleEquipped" data-item="{{id}}" aria-pressed="{{equipped}}">{{#if equipped}}Equipped{{else}}Equip{{/if}}</button>{{/if}}{{#if weapon}}<button type="button" data-action="skill" data-item="{{id}}">Roll</button>{{/if}}<button type="button" data-action="removeItem" data-item="{{id}}" aria-label="Remove {{name}}">×</button></div>
 </article>{{/each}}
 {{else}}<p class="sf-hint">No equipment recorded yet.</p>{{/each}}
 </section>

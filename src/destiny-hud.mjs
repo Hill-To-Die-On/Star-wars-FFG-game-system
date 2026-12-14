@@ -2,10 +2,49 @@ import { SYSTEM_ID } from "./config.mjs";
 import { localize as t } from "./localization.mjs";
 
 const HUD_ID = "sf-destiny-hud";
+const TOP_BAR_SELECTOR =
+  "#dor-combat-carousel, .dor-combat-carousel-app, #combat-carousel, #action-bar, .action-bar, [data-top-dock]";
 
 function count(value) {
   const number = Number(value);
   return Number.isFinite(number) ? Math.max(0, Math.trunc(number)) : 0;
+}
+
+/**
+ * Compute the vertical top offset (px) for the centered Destiny HUD so it drops
+ * cleanly below any active top-center Action Bar / Combat Carousel.
+ */
+export function computeDestinyHudTop(
+  viewportWidth,
+  rects = [],
+  { baseTop = 12, gap = 8 } = {},
+) {
+  const vw = Number(viewportWidth) || 1280;
+  const center = vw / 2;
+  const centerHalf = Math.min(180, vw * 0.2);
+  let top = baseTop;
+  for (const rect of rects) {
+    if (!rect || !(rect.width > 0) || !(rect.height > 0)) continue;
+    if (rect.top > 180 || rect.bottom <= baseTop) continue;
+    if (rect.right < center - centerHalf || rect.left > center + centerHalf) continue;
+    top = Math.max(top, Math.ceil(rect.bottom + gap));
+  }
+  return top;
+}
+
+export function positionDestinyHud(doc = globalThis.document, win = globalThis.window) {
+  const hud = doc?.getElementById?.(HUD_ID);
+  if (!hud) return;
+  const vw = Number(win?.innerWidth) || 1280;
+  const baseTop = vw <= 640 ? 54 : 12;
+  const rects = [];
+  for (const el of doc.querySelectorAll?.(TOP_BAR_SELECTOR) ?? []) {
+    if (!el || el === hud || el.hidden) continue;
+    const style = win?.getComputedStyle?.(el);
+    if (style && (style.display === "none" || style.visibility === "hidden")) continue;
+    rects.push(el.getBoundingClientRect());
+  }
+  hud.style?.setProperty?.("--sf-destiny-top", `${computeDestinyHudTop(vw, rects, { baseTop })}px`);
 }
 
 export function refreshDestinyHud(pool = globalThis.game?.settings?.get(SYSTEM_ID, "destiny")) {
@@ -37,5 +76,25 @@ export function registerDestinyHud(openConsole) {
       document.body.append(hud);
     }
     refreshDestinyHud();
+    positionDestinyHud();
+    let frame = 0;
+    const schedulePosition = () => {
+      if (frame) return;
+      const raf = globalThis.requestAnimationFrame ?? ((fn) => setTimeout(fn, 16));
+      frame = raf(() => {
+        frame = 0;
+        positionDestinyHud();
+      });
+    };
+    globalThis.window?.addEventListener?.("resize", schedulePosition);
+    if (typeof globalThis.MutationObserver === "function" && document.body) {
+      const observer = new globalThis.MutationObserver(schedulePosition);
+      observer.observe(document.body, {
+        childList: true,
+        subtree: true,
+        attributes: true,
+        attributeFilter: ["class", "style", "hidden"],
+      });
+    }
   });
 }

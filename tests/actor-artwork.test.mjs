@@ -7,6 +7,7 @@ import {
   generatedActorUpdate,
   registerActorArtwork,
   tokenArtworkUpdate,
+  tokenCreationRotationUpdate,
   tokenFrameGeometry,
 } from "../src/actor-artwork-foundry.mjs";
 import { actorIconDescriptor } from "../src/actor-icons.mjs";
@@ -318,4 +319,20 @@ test("facing correction respects rotation locks and separately selected token ar
   token.actor.prototypeToken = { texture: { src: "tokens/native-facing-top-down.webp" }, flags: { "star-wars-ffg": { tokenFacingOffset: 270 } } };
   token._refreshRotation();
   assert.equal(token.mesh.angle, 0);
+});
+
+test("programmatically placed tokens inherit upright prototype rotation when no explicit rotation is passed", () => {
+  const hero = actor({ prototypeToken: { rotation: 180, texture: { src: "portraits/dao.webp" } } });
+  // No explicit rotation in creation data -> inherits actor's upright 180 bearing
+  assert.equal(tokenCreationRotationUpdate(hero, { rotation: 0, lockRotation: false }, { x: 100, y: 100 }), 180);
+  // Explicit rotation (even 0) is strictly respected
+  assert.equal(tokenCreationRotationUpdate(hero, { rotation: 0, lockRotation: false }, { rotation: 0 }), undefined);
+  assert.equal(tokenCreationRotationUpdate(hero, { rotation: 90, lockRotation: false }, { rotation: 90 }), undefined);
+  // Locked rotation is never altered
+  assert.equal(tokenCreationRotationUpdate(hero, { rotation: 0, lockRotation: true }, {}), undefined);
+  // Already-rotated token is never altered
+  assert.equal(tokenCreationRotationUpdate(hero, { rotation: 45, lockRotation: false }, {}), undefined);
+  // Independent custom token art keeps Foundry's default unless prototype explicitly has non-zero rotation
+  const custom = actor({ prototypeToken: { rotation: 0, texture: { src: "tokens/topdown.webp" } } });
+  assert.equal(tokenCreationRotationUpdate(custom, { rotation: 0, lockRotation: false, texture: { src: "tokens/topdown.webp" } }, {}), undefined);
 });

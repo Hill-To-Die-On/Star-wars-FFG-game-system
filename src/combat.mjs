@@ -1,6 +1,22 @@
 import { SYSTEM_ID } from "./config.mjs";
-import { initiativeScore } from "./mechanics.mjs";
+import { initiativeScore, minionState } from "./mechanics.mjs";
 import { groupDefinition } from "./minion-groups.mjs";
+
+export function isActorDefeatedForCombat(actor) {
+  if (!actor || actor.type === "group" || actor.type === "vehicle") return false;
+  const wounds = Number(actor.system?.wounds?.value ?? 0);
+  const max = Number(actor.system?.wounds?.max ?? 0);
+  if (!Number.isFinite(wounds) || !Number.isFinite(max) || max <= 0) return false;
+  if (actor.type === "minion") {
+    const size = Math.max(1, Math.floor(Number(actor.system?.groupSize ?? 1) || 1));
+    try {
+      return minionState(size, Math.max(0, Math.floor(wounds)), Math.max(1, Math.floor(max))).remaining === 0;
+    } catch {
+      return false;
+    }
+  }
+  return wounds > max;
+}
 const initiativeSightWarnings = new WeakSet();
 const slotTurnViews = new WeakMap();
 /** While core works out which turn to keep, Combat#combatant names the slot, not its claimant. */
@@ -100,6 +116,9 @@ export class StarWarsCombat extends Combat {
 }
 
 export class StarWarsCombatant extends Combatant {
+  get isDefeated() {
+    return Boolean(super.isDefeated) || isActorDefeatedForCombat(this.actor);
+  }
   static _preCreateOperation(documents, operation, user) {
     return withSlotTurn(operation.parent, () => super._preCreateOperation(documents, operation, user));
   }

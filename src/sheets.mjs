@@ -775,6 +775,7 @@ export class StarWarsActorSheet extends HandlebarsApplicationMixin(
       skill: this.skill,
       force: this.force,
       item: this.item,
+      toggleEquipped: this.toggleEquipped,
       addItem: this.addItem,
       removeItem: this.removeItem,
       addCustomSkill: this.addCustomSkill,
@@ -1370,6 +1371,15 @@ export class StarWarsActorSheet extends HandlebarsApplicationMixin(
   }
   static item(_event, target) {
     this.actor.items.get(target.dataset.item)?.sheet.render({ force: true });
+  }
+  static async toggleEquipped(_event, target) {
+    try {
+      const item = this.actor.items.get(target.dataset.item);
+      if (!item) return;
+      await item.update({ "system.equipped": !item.system?.equipped });
+    } catch (error) {
+      notifyError(error);
+    }
   }
   static async addItem() {
     await this.actor.createEmbeddedDocuments("Item", [
