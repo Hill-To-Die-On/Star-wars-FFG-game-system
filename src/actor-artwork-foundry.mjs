@@ -483,6 +483,16 @@ async function refreshWorldProceduralIcons() {
   }
 }
 
+export function tokenCreationRotationUpdate(actor, token, data = {}) {
+  if (!actor || !token || token.lockRotation) return undefined;
+  if (data?.rotation !== undefined) return undefined;
+  const current = Number(token.rotation) || 0;
+  if (current !== 0) return undefined;
+  const protoRotation = Number(actor.prototypeToken?.rotation);
+  if (Number.isFinite(protoRotation) && protoRotation !== 0) return protoRotation;
+  return undefined;
+}
+
 export function registerActorArtwork() {
   if (globalThis.CONFIG?.Token?.objectClass)
     CONFIG.Token.objectClass = createStarWarsTokenClass(CONFIG.Token.objectClass);
@@ -534,7 +544,7 @@ export function registerActorArtwork() {
         generatedActorUpdate(actor, changes, canPersistProceduralArtwork()),
       );
   });
-  Hooks.on("preCreateToken", (token) => {
+  Hooks.on("preCreateToken", (token, data) => {
     const actor = token.actor ?? game.actors?.get?.(token.actorId),
       scene = token.parent ?? globalThis.canvas?.scene,
       footprint = vehicleTokenCreationUpdate(actor, scene),
@@ -543,6 +553,8 @@ export function registerActorArtwork() {
       } : token),
       update = footprint ?? {};
     if (artwork) mergeNested(update, artwork);
+    const defaultRotation = tokenCreationRotationUpdate(actor, token, data);
+    if (defaultRotation !== undefined) update.rotation = defaultRotation;
     if (Object.keys(update).length) token.updateSource(update);
   });
   Hooks.on("preUpdateToken", (token, changes, options = {}) => {

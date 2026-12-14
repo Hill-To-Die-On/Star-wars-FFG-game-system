@@ -9,7 +9,8 @@
 .sf-destiny-hud {
   position: fixed;
   z-index: 75;
-  top: 12px;
+  top: var(--sf-destiny-top, 12px);
+  transition: top 140ms ease;
   left: 50%;
   transform: translateX(-50%);
   display: flex;
@@ -71,7 +72,7 @@
 .sf-native-settings .sf-settings-group:not(:has(.form-group:not([hidden]))) { display: none; }
 
 @media (max-width: 640px) {
-  .sf-destiny-hud { top: 54px; gap: 4px; padding: 4px 6px; font-size: 12px; }
+  .sf-destiny-hud { top: var(--sf-destiny-top, 54px); gap: 4px; padding: 4px 6px; font-size: 12px; }
   .sf-destiny-hud strong { font-size: 14px; }
 }
 
@@ -436,6 +437,19 @@ body.system-star-wars-ffg[data-star-wars-theme]
   border: 1px solid color-mix(in srgb, var(--sf-ui-signal) 38%, transparent);
   border-left: 4px solid var(--sf-ui-accent);
   border-radius: 2px 8px 2px 8px;
+}
+
+body.system-star-wars-ffg[data-star-wars-theme] #combat .combat-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  align-items: center;
+}
+
+body.system-star-wars-ffg[data-star-wars-theme] #combat .combat-controls button {
+  white-space: nowrap;
+  flex: 1 1 auto;
+  min-width: max-content;
 }
 
 body.system-star-wars-ffg[data-star-wars-theme]

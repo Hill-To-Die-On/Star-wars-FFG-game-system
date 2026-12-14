@@ -1,6 +1,10 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { registerDestinyHud, refreshDestinyHud } from "../src/destiny-hud.mjs";
+import {
+  computeDestinyHudTop,
+  refreshDestinyHud,
+  registerDestinyHud,
+} from "../src/destiny-hud.mjs";
 
 test("shared Destiny HUD appears once, updates for every client, and opens the console", () => {
   const old = Object.fromEntries(["document", "game", "Hooks"].map(key => [key, globalThis[key]]));
@@ -47,4 +51,21 @@ test("shared Destiny HUD appears once, updates for every client, and opens the c
   } finally {
     for (const [key, value] of Object.entries(old)) if (value === undefined) delete globalThis[key]; else globalThis[key] = value;
   }
+});
+
+test("Destiny bar keeps default top when no top-center bar is active", () => {
+  assert.equal(computeDestinyHudTop(1280, []), 12);
+  assert.equal(computeDestinyHudTop(600, [], { baseTop: 54 }), 54);
+});
+
+test("Destiny bar drops below an active top-center Combat Carousel / Action Bar", () => {
+  const carouselRect = { left: 160, right: 1120, top: 8, bottom: 164, width: 960, height: 156 };
+  assert.equal(computeDestinyHudTop(1280, [carouselRect]), 172);
+});
+
+test("Destiny bar ignores bottom-docked, side-docked, and zero-size bars", () => {
+  const bottomCarousel = { left: 160, right: 1120, top: 680, bottom: 840, width: 960, height: 160 };
+  const sidePanel = { left: 10, right: 200, top: 10, bottom: 300, width: 190, height: 290 };
+  const hidden = { left: 0, right: 0, top: 0, bottom: 0, width: 0, height: 0 };
+  assert.equal(computeDestinyHudTop(1280, [bottomCarousel, sidePanel, hidden]), 12);
 });

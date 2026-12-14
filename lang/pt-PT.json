@@ -566,5 +566,6 @@
   "SWFFG.UI.OnboardingStartInterfaceTour": "Start interface tour",
   "SWFFG.UI.OnboardingCopyrightReminder": "Copyright reminder",
   "SWFFG.UI.OnboardingCoreRebellionForce": "Core, rebellion, force…",
-  "SWFFG.UI.OnboardingAvailableBooks": "Available books"
+  "SWFFG.UI.OnboardingAvailableBooks": "Available books",
+  "SWFFG.UI.Equip": "Equip"
 }

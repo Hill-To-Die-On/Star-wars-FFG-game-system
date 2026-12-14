@@ -106,6 +106,7 @@ export function inventoryGlance(item) {
     needsReview,
     noGlance: !chips.length && !detail,
     quantity: Number.isFinite(quantity) && quantity > 1 ? quantity : null,
+    equippable: ["weapon", "armor", "gear"].includes(type),
     equipped: EQUIPMENT_ICONS.has(type) && s.equipped === true,
     weapon: type === "weapon",
   };

@@ -65,3 +65,16 @@ test('a Combatant with no parent Combat is left to core',async()=>{
  await StarWarsCombatant._preUpdateOperation([],operation,{});
  assert.equal(operation.combatTurn,undefined);
 });
+test('isDefeated tracks minion squad threshold and exceed-threshold wounds',async()=>{
+ const {isActorDefeatedForCombat}=await import('../src/combat.mjs');
+ const minion=(wounds)=>({type:'minion',system:{groupSize:3,wounds:{value:wounds,max:5}}});
+ assert.equal(isActorDefeatedForCombat(minion(0)),false);
+ assert.equal(isActorDefeatedForCombat(minion(6)),false);
+ assert.equal(isActorDefeatedForCombat(minion(11)),false);
+ assert.equal(isActorDefeatedForCombat(minion(15)),false,'still active at exact threshold (15/15)');
+ assert.equal(isActorDefeatedForCombat(minion(16)),true,'defeated strictly above threshold (16/15)');
+ const rival=(wounds)=>({type:'rival',system:{wounds:{value:wounds,max:12}}});
+ assert.equal(isActorDefeatedForCombat(rival(12)),false);
+ assert.equal(isActorDefeatedForCombat(rival(13)),true);
+ assert.equal(isActorDefeatedForCombat({type:'group',system:{wounds:{value:99,max:1}}}),false);
+});

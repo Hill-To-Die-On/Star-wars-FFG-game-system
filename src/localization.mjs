@@ -275,6 +275,7 @@ export const UI_PHRASES = Object.freeze({
   "Group possessions notes": "GroupPossessionsNotes",
   "Group contacts": "GroupContacts",
   "Group notes": "GroupNotes",
+  "Equip": "Equip",
   "Equipped": "Equipped",
   "Restricted": "Restricted",
   "Skill": "Skill",
