@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import {
   computeDestinyHudTop,
   refreshDestinyHud,
@@ -68,4 +69,12 @@ test("Destiny bar ignores bottom-docked, side-docked, and zero-size bars", () =>
   const sidePanel = { left: 10, right: 200, top: 10, bottom: 300, width: 190, height: 290 };
   const hidden = { left: 0, right: 0, top: 0, bottom: 0, width: 0, height: 0 };
   assert.equal(computeDestinyHudTop(1280, [bottomCarousel, sidePanel, hidden]), 12);
+});
+
+test("Destiny bar z-index stays below Combat Carousel fold-out cards", () => {
+  const css = readFileSync(new URL("../styles/star-wars-interface.css", import.meta.url), "utf8");
+  const match = css.match(/\.sf-destiny-hud\s*\{[^}]*z-index:\s*(\d+)/);
+  assert.ok(match, "expected z-index rule on .sf-destiny-hud");
+  const zIndex = Number(match[1]);
+  assert.ok(zIndex >= 40 && zIndex < 70, `expected z-index between 40 and 69, got ${zIndex}`);
 });
