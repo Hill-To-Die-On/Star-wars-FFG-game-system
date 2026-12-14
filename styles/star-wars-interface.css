@@ -8,7 +8,7 @@
 
 .sf-destiny-hud {
   position: fixed;
-  z-index: 75;
+  z-index: 65;
   top: var(--sf-destiny-top, 12px);
   transition: top 140ms ease;
   left: 50%;
